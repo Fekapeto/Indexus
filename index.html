@@ -117,7 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <li><a href="#proceso">Proceso</a></li>
       <li><a href="#faq">Preguntas</a></li>
     </ul>
-    <a class="btn btn-primary" href="https://cal.com/felipe-capetillo-wujhuf/30min" target="_blank" rel="noopener">Agenda 30 min</a>
+    <a class="btn btn-primary" href="https://cal.com/indexus/30min" data-cal-link="indexus/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Agenda 30 min</a>
   </div>
 </header>
 
@@ -130,7 +130,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <h1>Más clientes para tu negocio, con <span>servicios de precio fijo</span> y sin letra chiquita</h1>
     <p>Prospección en LinkedIn, anuncios en Facebook e Instagram, redes, SEO local, páginas web y WhatsApp automatizado. Eliges lo que necesitas, ves el precio y empezamos.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://cal.com/felipe-capetillo-wujhuf/30min" target="_blank" rel="noopener">Agenda una llamada de 30 min</a>
+      <a class="btn btn-primary" href="https://cal.com/indexus/30min" data-cal-link="indexus/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Agenda una llamada de 30 min</a>
       <a class="btn btn-ghost" href="#servicios">Ver servicios y precios</a>
     </div>
     <p class="trust">Human 2 Human Prospection · Todos los precios son más IVA</p>
@@ -247,7 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="row"><span>Mensual + IVA</span><span id="mt">$0</span></div>
         <div class="row total"><span>Primer pago con IVA</span><span id="ft">$0</span></div>
         <p class="hint" id="hint">Elige al menos 2 servicios para activar el descuento.</p>
-        <a class="btn" id="send" href="https://cal.com/felipe-capetillo-wujhuf/30min" target="_blank" rel="noopener">Quiero este combo</a>
+        <a class="btn" id="send" href="https://cal.com/indexus/30min" target="_blank" rel="noopener">Quiero este combo</a>
       </aside>
     </div>
   </div>
@@ -300,7 +300,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <h2>Empieza con un servicio y crece cuando lo necesites</h2>
     <p>Agenda 30 minutos y salimos con un plan y un precio claro.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://cal.com/felipe-capetillo-wujhuf/30min" target="_blank" rel="noopener">Agenda tu llamada</a>
+      <a class="btn btn-primary" href="https://cal.com/indexus/30min" data-cal-link="indexus/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Agenda tu llamada</a>
       <a class="btn btn-ghost" id="wa" href="#">Escríbenos por WhatsApp</a>
     </div>
   </div>
@@ -315,6 +315,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </footer>
 
+<!-- Cal.com: agenda en ventana emergente -->
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "30min", {origin:"https://app.cal.com"});
+  Cal.config = Cal.config || {};
+  Cal.config.forwardQueryParams = true;
+  Cal.ns["30min"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#1E3AE8"}},"hideEventTypeDetails":false,"layout":"month_view"});
+</script>
 <script>
 // WhatsApp de Indexus en formato internacional, sin + ni espacios
 var WHATSAPP = "529991124061";
@@ -348,7 +356,7 @@ function calc(){
     send.href = waLink("Hola, quiero este combo de Indexus: " + names.join(", ") + ".");
     send.removeAttribute("target");
   } else {
-    send.href = "https://cal.com/felipe-capetillo-wujhuf/30min";
+    send.href = "https://cal.com/indexus/30min";
     send.target = "_blank";
   }
 }
@@ -359,6 +367,11 @@ document.querySelectorAll(".svc .btn").forEach(function(btn, i){
   btn.addEventListener("click", function(){ if(boxes[i]){boxes[i].checked = true; calc();} });
 });
 calc();
+
+// Los botones de agenda abren la ventana emergente de Cal.com; el enlace queda como respaldo
+document.querySelectorAll("[data-cal-link]").forEach(function(a){
+  a.addEventListener("click", function(e){ e.preventDefault(); });
+});
 </script>
 </body>
 </html>
