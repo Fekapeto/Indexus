@@ -6,7 +6,8 @@ SITIO INDEXUS - CÓMO SUBIRLO A GITHUB
    La ley exige que el aviso de privacidad incluya el domicilio del responsable.
 3. En GitHub, entra al repositorio > Add file > Upload files.
 4. Arrastra TODOS los archivos de la carpeta (no la carpeta en sí):
-   index.html, felipe.jpg, legal.css, aviso-de-privacidad.html,
+   index.html, felipe.jpg, logo.svg, favicon.svg, favicon-32.png,
+   apple-touch-icon.png, legal.css, aviso-de-privacidad.html,
    terminos-y-condiciones.html, 404.html, robots.txt, sitemap.xml, .nojekyll
 5. Commit changes. No borres el archivo CNAME del repositorio si ya existe.
 6. Espera 1-2 minutos y revisa en la pestaña Actions que salga la palomita verde.
